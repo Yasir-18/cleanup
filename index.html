@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GreenCampus Initiative — University cleanup drive and environmental seminar fostering a cleaner, greener future.">
+<title>GreenCampus Initiative · Clean. Learn. Lead.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep: #0a2e1a;
+  --green-dark: #0f3d22;
+  --green-mid:  #1a5c35;
+  --green-main: #2d8a50;
+  --green-light:#4ab870;
+  --green-pale: #a8e6be;
+  --cream:      #f7f2e8;
+  --cream-dark: #ede4d0;
+  --earth:      #8b6914;
+  --earth-light:#c49a2a;
+  --sky:        #c8e8f0;
+  --text-dark:  #0d1f12;
+  --text-mid:   #2a4a33;
+  --text-muted: #5a7a62;
+  --white:      #ffffff;
+  --error:      #c0392b;
+  --success:    #1e8449;
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans:  'Sora', system-ui, sans-serif;
+  --r: 12px;
+  --r-lg: 20px;
+  --shadow: 0 4px 32px rgba(10,46,26,0.12);
+  --shadow-lg: 0 12px 60px rgba(10,46,26,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font: inherit; border: none; background: none; }
+ul { list-style: none; }
+
+/* ---- NOISE TEXTURE ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+/* ---- UTILITY ---- */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-sm { padding: 64px 0; }
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green-main);
+  margin-bottom: 16px;
+}
+.label::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--green-main);
+  border-radius: 2px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--green-deep);
+  letter-spacing: -1px;
+}
+.section-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-top: 14px;
+  max-width: 540px;
+  line-height: 1.8;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-green {
+  background: var(--green-main);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(45,138,80,0.35);
+}
+.btn-green:hover { background: var(--green-light); box-shadow: 0 8px 28px rgba(45,138,80,0.45); }
+.btn-outline {
+  background: transparent;
+  color: var(--green-deep);
+  border: 2px solid var(--green-main);
+}
+.btn-outline:hover { background: var(--green-main); color: #fff; }
+.btn-cream {
+  background: var(--cream);
+  color: var(--green-deep);
+}
+.btn-cream:hover { background: #fff; }
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.on { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+
+/* ---- NAV ---- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 24px;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(247,242,232,0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(10,46,26,0.08);
+}
+.nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-icon {
+  width: 36px; height: 36px;
+  background: var(--green-main);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.nav-logo-text {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1.1;
+}
+.nav-logo-text span {
+  display: block;
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-mid);
+  border-radius: 50px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-link:hover { background: rgba(45,138,80,0.1); color: var(--green-deep); }
+.nav-link.active { color: var(--green-main); }
+.nav-cta { padding: 10px 22px; font-size: 13px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--green-deep); border-radius: 2px; transition: 0.3s; }
+
+/* Mobile nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--cream);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 40px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav .nav-link { font-size: 28px; font-family: var(--font-serif); font-weight: 700; padding: 8px 0; }
+.mobile-close {
+  position: absolute;
+  top: 20px; right: 24px;
+  font-size: 28px;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* ---- HERO ---- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--green-deep);
+  padding-top: 72px;
+}
+
+/* Animated leaf particles */
+.leaves-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.leaf {
+  position: absolute;
+  opacity: 0;
+  animation: leafFloat linear infinite;
+  user-select: none;
+  font-size: 20px;
+  filter: blur(0.5px);
+}
+@keyframes leafFloat {
+  0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-110vh) rotate(360deg); }
+}
+
+/* Large background text */
+.hero-bg-text {
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  font-family: var(--font-serif);
+  font-size: clamp(120px, 22vw, 280px);
+  font-weight: 900;
+  color: rgba(255,255,255,0.032);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -8px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 80px 0;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(168,230,190,0.25);
+  border-radius: 50px;
+  padding: 6px 16px 6px 8px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s 0.2s both;
+}
+.hero-eyebrow-dot {
+  width: 8px; height: 8px;
+  background: var(--green-pale);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.hero-eyebrow-text {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green-pale);
+  font-weight: 500;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 9vw, 110px);
+  font-weight: 900;
+  line-height: 0.92;
+  color: #fff;
+  letter-spacing: -3px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s 0.3s both;
+}
+.hero-title .green { color: var(--green-pale); }
+.hero-title .italic { font-style: italic; font-weight: 300; }
+.hero-desc {
+  font-size: clamp(15px, 2vw, 18px);
+  color: rgba(255,255,255,0.6);
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s 0.4s both;
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 56px;
+  animation: fadeUp 0.8s 0.5s both;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.6s both;
+}
+.hero-stat-item {}
+.hero-stat-num {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--green-pale);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.hero-img-side {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 44%;
+  pointer-events: none;
+}
+.hero-img-side img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  mix-blend-mode: luminosity;
+}
+.hero-img-side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--green-deep) 0%, transparent 50%);
+}
+
+/* scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeUp 1s 1s both;
+}
+.hero-scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, rgba(168,230,190,0.6), transparent);
+  animation: scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim { 0%,100%{transform:scaleY(0.5);opacity:0.4} 50%{transform:scaleY(1);opacity:1} }
+.hero-scroll-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+/* ---- IMPACT TICKER ---- */
+.ticker {
+  background: var(--green-main);
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+}
+.ticker-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  white-space: nowrap;
+}
+.ticker-dot { width: 5px; height: 5px; background: var(--green-pale); border-radius: 50%; }
+
+/* ---- ABOUT ---- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.about-img-wrap img {
+  width: 100%; aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+.about-img-badge {
+  position: absolute;
+  bottom: 24px; right: 24px;
+  background: var(--green-deep);
+  color: #fff;
+  border-radius: var(--r);
+  padding: 16px 20px;
+  text-align: center;
+  border: 1px solid rgba(168,230,190,0.2);
+}
+.about-img-badge-num {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--green-pale);
+  line-height: 1;
+}
+.about-img-badge-label { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+.about-leaf-accent {
+  position: absolute;
+  top: -20px; left: -20px;
+  width: 80px; height: 80px;
+  background: var(--green-pale);
+  border-radius: 50%;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.about-text {}
+.about-text p { font-size: 15px; color: var(--text-muted); line-height: 1.85; margin-bottom: 18px; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.about-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(45,138,80,0.08);
+  border: 1px solid rgba(45,138,80,0.2);
+  border-radius: 50px;
+  font-size: 13px;
+  color: var(--green-mid);
+  font-weight: 500;
+}
+
+/* ---- IMPACT NUMBERS ---- */
+.impact-section {
+  background: var(--green-deep);
+  position: relative;
+  overflow: hidden;
+}
+.impact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(45,138,80,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(45,138,80,0.15) 0%, transparent 50%);
+}
+.impact-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.impact-card {
+  padding: 48px 32px;
+  border: 1px solid rgba(168,230,190,0.1);
+  background: rgba(255,255,255,0.02);
+  text-align: center;
+  transition: background 0.3s;
+}
+.impact-card:hover { background: rgba(255,255,255,0.05); }
+.impact-num {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 900;
+  color: var(--green-pale);
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: -2px;
+}
+.impact-num span { font-size: 0.5em; vertical-align: super; }
+.impact-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.impact-icon { font-size: 32px; margin-bottom: 16px; }
+
+/* ---- SEMINAR SECTION ---- */
+.seminar-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.seminar-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.seminar-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.seminar-card-header {
+  background: var(--green-deep);
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.seminar-card-header::after {
+  content: '🌿';
+  position: absolute;
+  right: 20px; top: 50%; transform: translateY(-50%);
+  font-size: 48px;
+  opacity: 0.15;
+}
+.seminar-card-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green-pale);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.seminar-card-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: #fff;
+  font-weight: 700;
+}
+.seminar-card-body { padding: 28px 32px; }
+.seminar-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(45,138,80,0.1);
+}
+.seminar-detail:last-child { border-bottom: none; }
+.seminar-detail-icon {
+  width: 36px; height: 36px;
+  background: rgba(45,138,80,0.08);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.seminar-detail-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+.seminar-detail-value { font-size: 14px; color: var(--text-dark); font-weight: 500; margin-top: 2px; }
+
+/* Agenda */
+.agenda-list { display: flex; flex-direction: column; gap: 0; }
+.agenda-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(45,138,80,0.1);
+  position: relative;
+}
+.agenda-item:last-child { border-bottom: none; }
+.agenda-time {
+  flex-shrink: 0;
+  width: 80px;
+  font-size: 13px;
+  color: var(--green-main);
+  font-weight: 600;
+  padding-top: 2px;
+}
+.agenda-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--green-main);
+  background: var(--cream);
+  flex-shrink: 0;
+  margin-top: 5px;
+  position: relative;
+  z-index: 1;
+}
+.agenda-item.active .agenda-dot { background: var(--green-main); }
+.agenda-info-title { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+.agenda-info-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+/* ---- GALLERY ---- */
+.gallery-bg { background: var(--green-deep); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 220px 220px;
+  gap: 12px;
+}
+.gallery-item {
+  position: relative;
+  border-radius: var(--r);
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-item:nth-child(1) { grid-column: span 2; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,46,26,0.75) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex; align-items: flex-end;
+  padding: 16px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay-text { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  z-index: 9000;
+  background: rgba(10,46,26,0.96);
+  align-items: center; justify-content: center;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-height: 80vh; max-width: 90vw; object-fit: contain; border-radius: var(--r); }
+.lightbox-close {
+  position: absolute; top: 20px; right: 24px;
+  font-size: 36px; color: rgba(255,255,255,0.6); line-height: 1;
+}
+.lightbox-close:hover { color: #fff; }
+
+/* ---- TEAM ---- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+.team-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.team-avatar {
+  width: 100%;
+  aspect-ratio: 3/3.5;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-pale));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+}
+.team-card-img { width: 100%; aspect-ratio: 3/3.5; object-fit: cover; object-position: top; }
+.team-info { padding: 20px; }
+.team-name {
+  font-family: var(--font-serif);
+  font-size: 18px; font-weight: 700;
+  color: var(--green-deep);
+}
+.team-role {
+  font-size: 12px; color: var(--green-main);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-top: 4px;
+}
+.team-quote { font-size: 13px; color: var(--text-muted); margin-top: 10px; line-height: 1.6; font-style: italic; }
+
+/* ---- VOLUNTEER COUNTER ---- */
+.counter-section { background: var(--cream-dark); }
+.counter-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.counter-display {
+  text-align: center;
+}
+.counter-num-wrap {
+  font-family: var(--font-serif);
+  font-size: clamp(80px, 14vw, 140px);
+  font-weight: 900;
+  color: var(--green-main);
+  line-height: 1;
+  letter-spacing: -4px;
+  position: relative;
+  display: inline-block;
+}
+.counter-plus {
+  font-size: 0.35em;
+  vertical-align: super;
+  color: var(--earth-light);
+}
+.counter-label { font-size: 13px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+.counter-progress {
+  width: 100%;
+  height: 6px;
+  background: rgba(45,138,80,0.15);
+  border-radius: 3px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+.counter-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-main), var(--green-light));
+  border-radius: 3px;
+  width: 0%;
+  transition: width 2s cubic-bezier(0.4,0,0.2,1);
+}
+.counter-goal { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+.counter-goal span { color: var(--green-main); font-weight: 600; }
+
+/* ---- TIMELINE ---- */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--green-main), transparent);
+}
+.tl-item { position: relative; padding-bottom: 36px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -27px; top: 6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--green-main);
+  border: 3px solid var(--cream-dark);
+  box-shadow: 0 0 0 2px var(--green-main);
+}
+.tl-time { font-size: 11px; color: var(--green-main); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.tl-title { font-size: 16px; font-weight: 600; color: var(--text-dark); }
+.tl-desc { font-size: 14px; color: var(--text-muted); margin-top: 4px; line-height: 1.6; }
+
+/* ---- PLEDGE FORM ---- */
+.pledge-section {
+  background: var(--green-deep);
+  position: relative;
+  overflow: hidden;
+}
+.pledge-section::before {
+  content: '';
+  position: absolute;
+  bottom: -100px; right: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(45,138,80,0.2);
+  pointer-events: none;
+}
+.pledge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+.pledge-text .section-title { color: #fff; }
+.pledge-text .section-sub { color: rgba(255,255,255,0.55); }
+.pledge-perks { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+.pledge-perk {
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.pledge-perk-icon {
+  width: 40px; height: 40px;
+  background: rgba(168,230,190,0.1);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.pledge-perk-title { font-size: 14px; font-weight: 600; color: var(--green-pale); }
+.pledge-perk-desc { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* ---- FORM ---- */
+.form-card {
+  background: var(--cream);
+  border-radius: var(--r-lg);
+  padding: 40px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+}
+.form-title {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: 6px;
+}
+.form-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+.fg { margin-bottom: 18px; }
+.fl {
+  display: block;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.fi {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--white);
+  border: 1.5px solid rgba(45,138,80,0.2);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  transition: border-color 0.25s, box-shadow 0.25s;
+  outline: none;
+}
+.fi:focus { border-color: var(--green-main); box-shadow: 0 0 0 3px rgba(45,138,80,0.12); }
+.fi.error { border-color: var(--error); }
+.fi-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a7a62' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.fi-area { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-check {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 13px; color: var(--text-muted); margin-bottom: 20px;
+  cursor: pointer;
+}
+.form-check input { width: 16px; height: 16px; accent-color: var(--green-main); flex-shrink: 0; margin-top: 2px; }
+.form-msg {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 16px;
+  display: none;
+}
+.form-msg.success { background: rgba(30,132,73,0.1); border: 1px solid rgba(30,132,73,0.3); color: var(--success); display: block; }
+.form-msg.error   { background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.3); color: var(--error); display: block; }
+.form-err { font-size: 12px; color: var(--error); margin-top: 4px; display: none; }
+
+/* ---- NEWSLETTER ---- */
+.newsletter-section { background: var(--cream-dark); }
+.nl-wrap {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 56px 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.nl-wrap::before {
+  content: '🌿';
+  position: absolute;
+  right: -20px; top: -20px;
+  font-size: 160px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+.nl-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1.15;
+}
+.nl-sub { font-size: 15px; color: var(--text-muted); margin-top: 12px; line-height: 1.7; }
+.nl-features { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.nl-feature { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--text-muted); }
+.nl-feature-dot { width: 6px; height: 6px; background: var(--green-main); border-radius: 50%; flex-shrink: 0; }
+.nl-form {}
+.nl-input-wrap { display: flex; flex-direction: column; gap: 12px; }
+.nl-input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1.5px solid rgba(45,138,80,0.2);
+  border-radius: 50px;
+  font-size: 15px;
+  font-family: var(--font-sans);
+  outline: none;
+  background: var(--cream);
+  color: var(--text-dark);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.nl-input:focus { border-color: var(--green-main); box-shadow: 0 0 0 3px rgba(45,138,80,0.1); }
+.nl-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.nl-tag {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  border: 1.5px solid rgba(45,138,80,0.2);
+  border-radius: 50px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: 0.2s;
+  user-select: none;
+}
+.nl-tag.selected { border-color: var(--green-main); background: rgba(45,138,80,0.08); color: var(--green-mid); }
+.nl-tag input { display: none; }
+.nl-count { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 12px; }
+.nl-count span { color: var(--green-main); font-weight: 600; }
+
+/* ---- QUOTES ---- */
+.quotes-section { background: var(--green-deep); }
+.quotes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.quote-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(168,230,190,0.1);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.quote-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(168,230,190,0.25); }
+.quote-stars { color: var(--earth-light); font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+.quote-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; font-style: italic; margin-bottom: 20px; }
+.quote-author { display: flex; align-items: center; gap: 12px; }
+.quote-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--green-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px; color: var(--green-pale);
+  flex-shrink: 0;
+}
+.quote-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); }
+.quote-role { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+/* ---- FAQ ---- */
+.faq-list { max-width: 720px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid rgba(45,138,80,0.15);
+}
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+  gap: 16px;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--green-main); }
+.faq-arrow {
+  width: 24px; height: 24px; flex-shrink: 0;
+  border: 1.5px solid rgba(45,138,80,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: var(--green-main);
+  transition: transform 0.3s, background 0.3s;
+}
+.faq-item.open .faq-arrow { transform: rotate(45deg); background: var(--green-main); color: #fff; }
+.faq-a {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  padding-bottom: 0;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+/* ---- FOOTER ---- */
+.footer {
+  background: var(--green-deep);
+  padding: 72px 0 0;
+  border-top: 1px solid rgba(168,230,190,0.08);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+.footer-brand-logo {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.footer-brand-logo .nav-logo-icon { width: 32px; height: 32px; font-size: 16px; }
+.footer-brand-logo .nav-logo-text { color: var(--cream); }
+.footer-brand-logo .nav-logo-text span { color: rgba(255,255,255,0.35); }
+.footer-desc { font-size: 14px; color: rgba(255,255,255,0.38); line-height: 1.7; margin-bottom: 20px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(168,230,190,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+  transition: 0.25s;
+  text-decoration: none;
+}
+.social-btn:hover { border-color: var(--green-pale); color: var(--green-pale); transform: translateY(-2px); }
+.footer-col-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+.footer-links a:hover { color: var(--green-pale); }
+.footer-bottom {
+  border-top: 1px solid rgba(168,230,190,0.08);
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.25); }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { font-size: 12px; color: rgba(255,255,255,0.25); transition: color 0.2s; }
+.footer-bottom-links a:hover { color: rgba(255,255,255,0.5); }
+
+/* ---- STICKY JOIN BTN ---- */
+.sticky-join {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 800;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+}
+.sticky-join.visible { opacity: 1; transform: none; pointer-events: all; }
+
+/* ---- BACK TO TOP ---- */
+.back-top {
+  position: fixed;
+  bottom: 24px; left: 24px;
+  z-index: 800;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(10,46,26,0.8);
+  border: 1px solid rgba(168,230,190,0.2);
+  color: var(--green-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  cursor: pointer;
+}
+.back-top.visible { opacity: 1; transform: scale(1); pointer-events: all; }
+.back-top:hover { background: var(--green-mid); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1000px) {
+  .about-grid, .pledge-grid, .counter-inner, .seminar-wrap { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nl-wrap { grid-template-columns: 1fr; }
+  .hero-img-side { display: none; }
+}
+@media (max-width: 720px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 1; }
+  .gallery-grid .gallery-item { height: 160px; }
+  .quotes-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .nl-wrap { padding: 32px 24px; }
+  .section { padding: 64px 0; }
+}
+@media (max-width: 480px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" aria-label="GreenCampus home">
+      <div class="nav-logo-icon" aria-hidden="true">🌿</div>
+      <div class="nav-logo-text">
+        GreenCampus
+        <span>Initiative</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#seminar" class="nav-link">Seminar</a></li>
+      <li><a href="#impact" class="nav-link">Impact</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#team" class="nav-link">Team</a></li>
+      <li><a href="#join" class="nav-link">Join</a></li>
+    </ul>
+    <a href="#join" class="btn btn-green nav-cta">Join the Movement</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="mobile-close" id="mobile-close" aria-label="Close menu">×</button>
+  <a href="#about" class="nav-link">About</a>
+  <a href="#seminar" class="nav-link">Seminar</a>
+  <a href="#impact" class="nav-link">Impact</a>
+  <a href="#gallery" class="nav-link">Gallery</a>
+  <a href="#team" class="nav-link">Team</a>
+  <a href="#join" class="nav-link">Join Us</a>
+  <a href="#join" class="btn btn-green" style="margin-top:8px">Join the Movement →</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home" aria-label="Hero section">
+  <div class="leaves-bg" id="leaves-bg" aria-hidden="true"></div>
+  <div class="hero-bg-text" aria-hidden="true">GREEN</div>
+
+  <div class="hero-img-side" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=900&q=80&fit=crop" alt="">
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        <span class="hero-eyebrow-text">University Cleanup Drive &amp; Environmental Seminar</span>
+      </div>
+      <h1 class="hero-title">
+        Clean.<br>
+        <span class="italic">Learn.</span><br>
+        <span class="green">Lead.</span>
+      </h1>
+      <p class="hero-desc">
+        We took action. Students, faculty, and community members came together for a day that transformed our campus — and our thinking. This is just the beginning.
+      </p>
+      <div class="hero-ctas">
+        <a href="#join" class="btn btn-cream">Join the Movement <span aria-hidden="true">→</span></a>
+        <a href="#about" class="btn btn-outline" style="border-color:rgba(168,230,190,0.4);color:var(--green-pale)">See What We Did</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Key statistics">
+        <div class="hero-stat-item" role="listitem">
+          <div class="hero-stat-num" id="stat-vol">0</div>
+          <div class="hero-stat-label">Volunteers</div>
+        </div>
+        <div class="hero-stat-item" role="listitem">
+          <div class="hero-stat-num" id="stat-kg">0</div>
+          <div class="hero-stat-label">Kg Waste Removed</div>
+        </div>
+        <div class="hero-stat-item" role="listitem">
+          <div class="hero-stat-num" id="stat-hrs">0</div>
+          <div class="hero-stat-label">Hours of Action</div>
+        </div>
+        <div class="hero-stat-item" role="listitem">
+          <div class="hero-stat-num" id="stat-zones">0</div>
+          <div class="hero-stat-label">Campus Zones</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker" aria-label="Highlights from the event" role="marquee">
+  <div class="ticker-track" id="ticker-track">
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about" aria-label="About the initiative">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-img-wrap">
+          <div class="about-leaf-accent" aria-hidden="true"></div>
+          <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=800&q=80&fit=crop" alt="Students participating in campus cleanup drive" loading="lazy">
+          <div class="about-img-badge" aria-label="Event date">
+            <div class="about-img-badge-num">2024</div>
+            <div class="about-img-badge-label">Our Drive</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="label">Our Story</div>
+        <h2 class="section-title">More than cleaning — a movement born on campus</h2>
+        <div style="margin-top:24px">
+          <p>What started as a small conversation in a seminar room became one of the most impactful environmental initiatives our university has ever seen. Students from every department joined hands, picked up gloves, and got to work.</p>
+          <p>Our cleanup drive wasn't just about removing litter — it was a statement. A declaration that the next generation cares deeply about the spaces they learn in and the planet they're inheriting.</p>
+          <p>Alongside the physical drive, we hosted a full-day seminar featuring experts in environmental science, urban ecology, and campus sustainability — turning action into knowledge, and knowledge into lasting change.</p>
+        </div>
+        <div class="about-tags">
+          <span class="about-tag">🌱 Campus-led</span>
+          <span class="about-tag">♻️ Zero-waste focus</span>
+          <span class="about-tag">🎓 Student-organized</span>
+          <span class="about-tag">🤝 Community-built</span>
+          <span class="about-tag">📊 Data-driven</span>
+        </div>
+        <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#seminar" class="btn btn-green">See the Seminar</a>
+          <a href="#join" class="btn btn-outline">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IMPACT NUMBERS ===== -->
+<section class="section impact-section" id="impact" aria-label="Impact statistics">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="label reveal" style="color:var(--green-pale);justify-content:center">By the Numbers</div>
+      <h2 class="section-title reveal d1" style="color:#fff">The impact we made together</h2>
+    </div>
+    <div class="impact-grid" role="list" aria-label="Impact metrics">
+      <div class="impact-card reveal" role="listitem">
+        <div class="impact-icon" aria-hidden="true">🧹</div>
+        <div class="impact-num"><span aria-hidden="true">+</span><span class="count-up" data-target="847">0</span><abbr title="kilograms"> kg</abbr></div>
+        <div class="impact-label">Waste removed</div>
+      </div>
+      <div class="impact-card reveal d1" role="listitem">
+        <div class="impact-icon" aria-hidden="true">🌳</div>
+        <div class="impact-num"><span class="count-up" data-target="200">0</span><span aria-hidden="true">+</span></div>
+        <div class="impact-label">Volunteers mobilised</div>
+      </div>
+      <div class="impact-card reveal d2" role="listitem">
+        <div class="impact-icon" aria-hidden="true">🎤</div>
+        <div class="impact-num"><span class="count-up" data-target="12">0</span></div>
+        <div class="impact-label">Expert speakers</div>
+      </div>
+      <div class="impact-card reveal d3" role="listitem">
+        <div class="impact-icon" aria-hidden="true">♻️</div>
+        <div class="impact-num"><span class="count-up" data-target="73">0</span><span aria-hidden="true">%</span></div>
+        <div class="impact-label">Waste recycled</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEMINAR ===== -->
+<section class="section" id="seminar" style="background:var(--cream-dark)" aria-label="Seminar details">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="label reveal" style="justify-content:center">The Seminar</div>
+      <h2 class="section-title reveal d1">A day of learning &amp; dialogue</h2>
+      <p class="section-sub reveal d2" style="margin:12px auto 0;text-align:center">Our environmental seminar brought together students, faculty, and leading voices to reshape how we think about sustainability.</p>
+    </div>
+    <div class="seminar-wrap">
+      <div class="reveal">
+        <div class="seminar-card" style="margin-bottom:20px">
+          <div class="seminar-card-header">
+            <div class="seminar-card-label">Event Details</div>
+            <div class="seminar-card-title">Campus Environmental Seminar 2024</div>
+          </div>
+          <div class="seminar-card-body">
+            <div class="seminar-detail">
+              <div class="seminar-detail-icon" aria-hidden="true">📅</div>
+              <div>
+                <div class="seminar-detail-label">Date</div>
+                <div class="seminar-detail-value">Saturday, October 19, 2024</div>
+              </div>
+            </div>
+            <div class="seminar-detail">
+              <div class="seminar-detail-icon" aria-hidden="true">📍</div>
+              <div>
+                <div class="seminar-detail-label">Location</div>
+                <div class="seminar-detail-value">University Main Auditorium + Campus Grounds</div>
+              </div>
+            </div>
+            <div class="seminar-detail">
+              <div class="seminar-detail-icon" aria-hidden="true">👥</div>
+              <div>
+                <div class="seminar-detail-label">Attendance</div>
+                <div class="seminar-detail-value">200+ students, 12 speakers, 8 departments</div>
+              </div>
+            </div>
+            <div class="seminar-detail">
+              <div class="seminar-detail-icon" aria-hidden="true">🏆</div>
+              <div>
+                <div class="seminar-detail-label">Theme</div>
+                <div class="seminar-detail-value">"Campus to Community: Building Sustainable Futures"</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="label">Programme</div>
+        <h3 style="font-family:var(--font-serif);font-size:22px;color:var(--green-deep);margin-bottom:20px;font-weight:700">Day at a glance</h3>
+        <div class="agenda-list" role="list" aria-label="Seminar agenda">
+          <div class="agenda-item" role="listitem">
+            <div class="agenda-time">8:00 AM</div>
+            <div class="agenda-dot" aria-hidden="true"></div>
+            <div class="agenda-info">
+              <div class="agenda-info-title">Volunteer Registration &amp; Briefing</div>
+              <div class="agenda-info-sub">Grounds setup, zone allocation, safety briefing</div>
+            </div>
+          </div>
+          <div class="agenda-item active" role="listitem">
+            <div class="agenda-time">9:00 AM</div>
+            <div class="agenda-dot" aria-hidden="true"></div>
+            <div class="agenda-info">
+              <div class="agenda-info-title">Cleanup Drive Launch</div>
+              <div class="agenda-info-sub">All 8 campus zones activated simultaneously</div>
+            </div>
+          </div>
+          <div class="agenda-item" role="listitem">
+            <div class="agenda-time">11:30 AM</div>
+            <div class="agenda-dot" aria-hidden="true"></div>
+            <div class="agenda-info">
+              <div class="agenda-info-title">Seminar Opening Keynote</div>
+              <div class="agenda-info-sub">"Why Campus Sustainability Matters Now"</div>
+            </div>
+          </div>
+          <div class="agenda-item" role="listitem">
+            <div class="agenda-time">1:00 PM</div>
+            <div class="agenda-dot" aria-hidden="true"></div>
+            <div class="agenda-info">
+              <div class="agenda-info-title">Panel Discussion</div>
+              <div class="agenda-info-sub">6 experts, open Q&amp;A with students</div>
+            </div>
+          </div>
+          <div class="agenda-item" role="listitem">
+            <div class="agenda-time">3:00 PM</div>
+            <div class="agenda-dot" aria-hidden="true"></div>
+            <div class="agenda-info">
+              <div class="agenda-info-title">Student Showcase &amp; Awards</div>
+              <div class="agenda-info-sub">Best eco-project presentations + closing ceremony</div>
+            </div>
+          </div>
+          <div class="agenda-item" role="listitem">
+            <div class="agenda-time">4:30 PM</div>
+            <div class="agenda-dot" aria-hidden="true"></div>
+            <div class="agenda-info">
+              <div class="agenda-info-title">Networking &amp; Pledge Signing</div>
+              <div class="agenda-info-sub">Community pledge wall + future planning</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section gallery-bg" id="gallery" aria-label="Photo gallery">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="label reveal" style="color:var(--green-pale);justify-content:center">Gallery</div>
+      <h2 class="section-title reveal d1" style="color:#fff">Moments from the drive</h2>
+    </div>
+    <div class="gallery-grid reveal" role="list" aria-label="Photos from the cleanup drive">
+      <div class="gallery-item" role="listitem" tabindex="0" data-caption="Volunteers working the south campus zone">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&q=80&fit=crop" alt="Students volunteering during cleanup drive" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">South Campus Zone</span></div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" data-caption="Waste sorting and recycling stations">
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=80&fit=crop" alt="Recycling station with sorted waste" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Recycling Hub</span></div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" data-caption="Seminar keynote address in the main auditorium">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80&fit=crop" alt="Seminar keynote presentation" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Opening Keynote</span></div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" data-caption="Student teams during the awards ceremony">
+        <img src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?w=900&q=80&fit=crop" alt="Student teams at awards ceremony" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Awards Ceremony</span></div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" data-caption="Panel discussion with environmental experts">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80&fit=crop" alt="Environmental experts panel discussion" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-overlay-text">Expert Panel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close image">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ===== TEAM ===== -->
+<section class="section" id="team" aria-label="Meet the team">
+  <div class="container">
+    <div style="margin-bottom:56px">
+      <div class="label reveal">The People</div>
+      <h2 class="section-title reveal d1">The students behind it all</h2>
+      <p class="section-sub reveal d2">Ordinary students who did something extraordinary. Our organizing committee volunteered hundreds of hours to make this happen.</p>
+    </div>
+    <div class="team-grid" role="list" aria-label="Organizing team members">
+      <div class="team-card reveal" role="listitem">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a5c35,#4ab870)" aria-hidden="true">A</div>
+        <div class="team-info">
+          <div class="team-name">Aisha Rahman</div>
+          <div class="team-role">Lead Organizer</div>
+          <div class="team-quote">"I wanted to prove that students can drive real change. I think we did."</div>
+        </div>
+      </div>
+      <div class="team-card reveal d1" role="listitem">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0f3d22,#2d8a50)" aria-hidden="true">M</div>
+        <div class="team-info">
+          <div class="team-name">Marco Delgado</div>
+          <div class="team-role">Seminar Coordinator</div>
+          <div class="team-quote">"Connecting experts with students is the most powerful thing we can do."</div>
+        </div>
+      </div>
+      <div class="team-card reveal d2" role="listitem">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0a2e1a,#1a5c35)" aria-hidden="true">P</div>
+        <div class="team-info">
+          <div class="team-name">Priya Nair</div>
+          <div class="team-role">Logistics &amp; Outreach</div>
+          <div class="team-quote">"We mapped 8 zones and mobilised 200 people in 3 weeks. Teamwork is everything."</div>
+        </div>
+      </div>
+      <div class="team-card reveal d3" role="listitem">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a5c35,#a8e6be,#4ab870)" aria-hidden="true">J</div>
+        <div class="team-info">
+          <div class="team-name">James Osei</div>
+          <div class="team-role">Data &amp; Documentation</div>
+          <div class="team-quote">"Data tells the story better than words. Our numbers speak for themselves."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOLUNTEER COUNTER ===== -->
+<section class="section counter-section" id="volunteers" aria-label="Volunteer count and goal">
+  <div class="container">
+    <div class="counter-inner">
+      <div class="reveal">
+        <div class="label">Growing Every Day</div>
+        <h2 class="section-title">The drive continues</h2>
+        <p class="section-sub">We didn't stop when the cleanup ended. Our community keeps growing as more students commit to sustainable living on and off campus.</p>
+        <div style="margin-top:36px">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot" aria-hidden="true"></div>
+              <div class="tl-time">September 2024</div>
+              <div class="tl-title">Planning begins</div>
+              <div class="tl-desc">10 students meet to dream up a campus cleanup. Nobody expected what happened next.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" aria-hidden="true"></div>
+              <div class="tl-time">October 2024</div>
+              <div class="tl-title">Drive Day</div>
+              <div class="tl-desc">200+ volunteers, 847 kg removed, 12 speakers. A day that changed the campus forever.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" aria-hidden="true"></div>
+              <div class="tl-time">Now &amp; Beyond</div>
+              <div class="tl-title">Ongoing movement</div>
+              <div class="tl-desc">Monthly cleanup sessions, policy advocacy, and a growing network of eco-conscious graduates.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d2" style="text-align:center">
+        <div class="counter-display">
+          <div class="counter-num-wrap" aria-label="Current members: 200 plus">
+            <span class="count-up-big" data-target="200" id="big-counter">0</span><span class="counter-plus" aria-hidden="true">+</span>
+          </div>
+          <div class="counter-label">Community Members</div>
+          <div class="counter-progress" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="67% of 300 member goal reached">
+            <div class="counter-bar" id="counter-bar"></div>
+          </div>
+          <div class="counter-goal">Goal: <span>300 members</span> by end of year</div>
+          <div style="margin-top:32px">
+            <a href="#join" class="btn btn-green">Help us reach 300 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUOTES ===== -->
+<section class="section quotes-section" aria-label="Testimonials">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="label reveal" style="color:var(--green-pale);justify-content:center">Voices</div>
+      <h2 class="section-title reveal d1" style="color:#fff">What people said</h2>
+    </div>
+    <div class="quotes-grid" role="list" aria-label="Participant testimonials">
+      <div class="quote-card reveal" role="listitem">
+        <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="quote-text">"I came for the cleanup but stayed for the seminar. The panel on urban waste management was genuinely eye-opening. I've completely changed how I think about single-use plastics."</p>
+        <div class="quote-author">
+          <div class="quote-avatar" aria-hidden="true">SR</div>
+          <div>
+            <div class="quote-name">Sofia Reyes</div>
+            <div class="quote-role">3rd Year, Environmental Science</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card reveal d1" role="listitem">
+        <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="quote-text">"As a faculty member, I'm used to students being disengaged. This event proved me completely wrong. The energy, the organisation, the passion — it was the best thing I've seen in 15 years."</p>
+        <div class="quote-author">
+          <div class="quote-avatar" aria-hidden="true">DK</div>
+          <div>
+            <div class="quote-name">Dr. Daniel Khan</div>
+            <div class="quote-role">Associate Professor, Ecology Dept.</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-card reveal d2" role="listitem">
+        <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="quote-text">"I arrived not knowing anyone. By the end of the day I had a new friend group and a new purpose. GreenCampus is the kind of community I didn't know I was looking for."</p>
+        <div class="quote-author">
+          <div class="quote-avatar" aria-hidden="true">TM</div>
+          <div>
+            <div class="quote-name">Tunde Mensah</div>
+            <div class="quote-role">1st Year, Engineering</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq" aria-label="Frequently asked questions">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="label reveal" style="justify-content:center">FAQ</div>
+      <h2 class="section-title reveal d1">Questions? We've got answers</h2>
+    </div>
+    <div class="faq-list" role="list" aria-label="FAQ list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          When is the next cleanup drive?
+          <span class="faq-arrow" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">We run monthly mini-drives on the first Saturday of every month, and a full campus-wide drive each semester. Sign up to the newsletter to get notified.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Do I need any experience to volunteer?
+          <span class="faq-arrow" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">Not at all. All you need is enthusiasm and comfortable shoes. We provide all equipment including gloves, bags, and sorting bins. There's a 20-minute orientation before every drive.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Can I get academic credit for volunteering?
+          <span class="faq-arrow" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">We're working with the university's community engagement office to have GreenCampus activities count toward co-curricular credits. Several departments already recognise it. Ask your faculty advisor.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          Will there be another seminar?
+          <span class="faq-arrow" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">Yes! We're planning a larger seminar for the next academic year with external NGO partners and a student research showcase. Subscribe to our newsletter to be the first to know when registration opens.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false">
+          How is collected waste handled?
+          <span class="faq-arrow" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">We partner with the municipal waste authority and two certified recycling firms. Waste is sorted on-site into recyclables, organic matter, and landfill. We document everything — 73% of last drive's waste was diverted from landfill.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLEDGE / JOIN ===== -->
+<section class="section pledge-section" id="join" aria-label="Join the movement">
+  <div class="container">
+    <div class="pledge-grid">
+      <div class="pledge-text reveal">
+        <div class="label" style="color:var(--green-pale)">Take Action</div>
+        <h2 class="section-title">Be part of what comes next</h2>
+        <p class="section-sub">Our cleanup drive was a moment. Our movement is forever. Join us, stay informed, and help us build a campus — and a generation — that takes sustainability seriously.</p>
+        <div class="pledge-perks">
+          <div class="pledge-perk">
+            <div class="pledge-perk-icon" aria-hidden="true">📧</div>
+            <div>
+              <div class="pledge-perk-title">Monthly Newsletter</div>
+              <div class="pledge-perk-desc">Drive recaps, seminar summaries, eco tips, and upcoming events</div>
+            </div>
+          </div>
+          <div class="pledge-perk">
+            <div class="pledge-perk-icon" aria-hidden="true">🎫</div>
+            <div>
+              <div class="pledge-perk-title">Early Event Access</div>
+              <div class="pledge-perk-desc">Priority registration for seminars, workshops, and drives before public release</div>
+            </div>
+          </div>
+          <div class="pledge-perk">
+            <div class="pledge-perk-icon" aria-hidden="true">🌐</div>
+            <div>
+              <div class="pledge-perk-title">GreenCampus Network</div>
+              <div class="pledge-perk-desc">Connect with students and alumni working in sustainability across the country</div>
+            </div>
+          </div>
+          <div class="pledge-perk">
+            <div class="pledge-perk-icon" aria-hidden="true">📜</div>
+            <div>
+              <div class="pledge-perk-title">Volunteer Certificate</div>
+              <div class="pledge-perk-desc">Receive a signed certificate of participation for your portfolio or CV</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="form-card" role="form" aria-label="Join GreenCampus form">
+          <div class="form-title">Join GreenCampus</div>
+          <div class="form-subtitle">Takes 30 seconds. Completely free.</div>
+          <form id="join-form" novalidate>
+            <div class="form-row">
+              <div class="fg">
+                <label class="fl" for="jf-fname">First name</label>
+                <input class="fi" type="text" id="jf-fname" name="fname" placeholder="Aisha" autocomplete="given-name" required>
+                <div class="form-err" id="err-fname">Please enter your first name.</div>
+              </div>
+              <div class="fg">
+                <label class="fl" for="jf-lname">Last name</label>
+                <input class="fi" type="text" id="jf-lname" name="lname" placeholder="Rahman" autocomplete="family-name" required>
+                <div class="form-err" id="err-lname">Please enter your last name.</div>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl" for="jf-email">Email address</label>
+              <input class="fi" type="email" id="jf-email" name="email" placeholder="you@university.edu" autocomplete="email" required>
+              <div class="form-err" id="err-email">Please enter a valid email.</div>
+            </div>
+            <div class="fg">
+              <label class="fl" for="jf-dept">Department / Faculty</label>
+              <select class="fi fi-select" id="jf-dept" name="dept" required>
+                <option value="">Select your department</option>
+                <option>Environmental Science</option>
+                <option>Engineering</option>
+                <option>Business &amp; Economics</option>
+                <option>Arts &amp; Humanities</option>
+                <option>Medicine &amp; Health Sciences</option>
+                <option>Law</option>
+                <option>Social Sciences</option>
+                <option>Computer Science</option>
+                <option>Architecture</option>
+                <option>Faculty / Staff</option>
+                <option>Other</option>
+              </select>
+              <div class="form-err" id="err-dept">Please select your department.</div>
+            </div>
+            <div class="fg">
+              <label class="fl" for="jf-role">I want to</label>
+              <select class="fi fi-select" id="jf-role" name="role">
+                <option value="volunteer">Volunteer at drives</option>
+                <option value="attend">Attend seminars &amp; events</option>
+                <option value="organise">Help organise future drives</option>
+                <option value="sponsor">Sponsor or partner</option>
+                <option value="all">All of the above!</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="fl" for="jf-msg">Message (optional)</label>
+              <textarea class="fi fi-area" id="jf-msg" name="message" placeholder="Tell us what motivated you, or ask us anything..." rows="3"></textarea>
+            </div>
+            <label class="form-check">
+              <input type="checkbox" id="jf-consent" required>
+              I agree to receive GreenCampus updates. No spam, ever. Unsubscribe anytime.
+            </label>
+            <div class="form-err" id="err-consent">Please agree to continue.</div>
+            <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;font-size:15px;padding:16px" id="join-btn">
+              <span id="join-btn-text">Join the Movement →</span>
+            </button>
+            <div class="form-msg" id="join-msg" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="section newsletter-section" id="newsletter" aria-label="Newsletter signup">
+  <div class="container">
+    <div class="nl-wrap reveal">
+      <div>
+        <div class="label">Stay in the Loop</div>
+        <h2 class="nl-title">The GreenCampus Newsletter</h2>
+        <p class="nl-sub">Monthly dispatches from the front lines of campus sustainability — event recaps, eco-research digests, volunteer spotlights, and exclusive opportunities.</p>
+        <div class="nl-features">
+          <div class="nl-feature"><div class="nl-feature-dot" aria-hidden="true"></div>Drive reports with data &amp; photos</div>
+          <div class="nl-feature"><div class="nl-feature-dot" aria-hidden="true"></div>Sustainability tips for student life</div>
+          <div class="nl-feature"><div class="nl-feature-dot" aria-hidden="true"></div>Early access to seminar registrations</div>
+          <div class="nl-feature"><div class="nl-feature-dot" aria-hidden="true"></div>Spotlight on eco-innovators at our university</div>
+        </div>
+      </div>
+      <div>
+        <div class="nl-form" role="form" aria-label="Newsletter subscription form">
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase">I'm interested in:</div>
+          <div class="nl-tags" role="group" aria-label="Newsletter topics">
+            <label class="nl-tag selected">
+              <input type="checkbox" name="interest" value="drives" checked>🧹 Cleanup Drives
+            </label>
+            <label class="nl-tag selected">
+              <input type="checkbox" name="interest" value="seminars" checked>🎤 Seminars
+            </label>
+            <label class="nl-tag">
+              <input type="checkbox" name="interest" value="research">🔬 Research
+            </label>
+            <label class="nl-tag">
+              <input type="checkbox" name="interest" value="policy">📋 Policy
+            </label>
+            <label class="nl-tag">
+              <input type="checkbox" name="interest" value="jobs">💼 Green Jobs
+            </label>
+          </div>
+          <div class="nl-input-wrap">
+            <input class="nl-input" type="email" id="nl-email" placeholder="Your email address" autocomplete="email" aria-label="Email address">
+            <input class="nl-input" type="text" id="nl-name" placeholder="Your name (optional)" autocomplete="name" aria-label="Your name">
+            <button class="btn btn-green" id="nl-btn" style="width:100%;justify-content:center" aria-label="Subscribe to newsletter">
+              <span id="nl-btn-text">Subscribe — it's free</span>
+            </button>
+          </div>
+          <div class="nl-count">Already <span id="nl-count-num">247</span> subscribers and growing</div>
+          <div class="form-msg" id="nl-msg" role="alert"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo">
+          <div class="nav-logo-icon" style="width:32px;height:32px;font-size:16px" aria-hidden="true">🌿</div>
+          <div class="nav-logo-text" style="color:var(--cream)">
+            GreenCampus
+            <span>Initiative</span>
+          </div>
+        </div>
+        <p class="footer-desc">A student-led environmental movement at our university, proving that meaningful change starts locally — and spreads globally.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="Twitter/X">🐦</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#about">About the Drive</a></li>
+          <li><a href="#seminar">The Seminar</a></li>
+          <li><a href="#impact">Our Impact</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#team">The Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Get Involved</div>
+        <ul class="footer-links">
+          <li><a href="#join">Join the Movement</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="#volunteers">Volunteer</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="mailto:greencampus@university.edu">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li style="color:rgba(255,255,255,0.45);font-size:14px">📧 greencampus@university.edu</li>
+          <li style="color:rgba(255,255,255,0.45);font-size:14px;margin-top:8px">📍 Student Union, Room 204</li>
+          <li style="color:rgba(255,255,255,0.45);font-size:14px;margin-top:8px">🕐 Mon–Fri, 10am – 5pm</li>
+        </ul>
+        <div style="margin-top:24px">
+          <a href="#join" class="btn btn-green" style="font-size:13px;padding:11px 22px">Join Us →</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 GreenCampus Initiative. Made with 💚 by students, for the planet.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== STICKY JOIN BUTTON ===== -->
+<a href="#join" class="sticky-join btn btn-green" id="sticky-join" aria-label="Join the movement">
+  Join the Movement 🌿
+</a>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ---- NAV SCROLL ----
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('sticky-join').classList.toggle('visible', window.scrollY > 500);
+  document.getElementById('back-top').classList.toggle('visible', window.scrollY > 600);
+}, { passive: true });
+
+// ---- MOBILE NAV ----
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+const mobileClose = document.getElementById('mobile-close');
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+});
+function closeMenu() {
+  mobileNav.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+mobileClose.addEventListener('click', closeMenu);
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+// ---- SCROLL REVEAL ----
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ---- HERO COUNTER ANIMATION ----
+function animateCount(el, target, duration = 1800, suffix = '') {
+  let start = null;
+  const step = (ts) => {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Trigger hero stats on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    animateCount(document.getElementById('stat-vol'), 200, 1600, '+');
+    animateCount(document.getElementById('stat-kg'), 847, 2000, 'kg');
+    animateCount(document.getElementById('stat-hrs'), 8, 1200, 'hrs');
+    animateCount(document.getElementById('stat-zones'), 8, 1200, '');
+  }, 600);
+});
+
+// ---- COUNT UP ON SCROLL ----
+const countUps = document.querySelectorAll('.count-up');
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.target);
+      animateCount(e.target, target, 1800);
+      countObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+countUps.forEach(el => countObs.observe(el));
+
+// Big counter
+const bigCounter = document.getElementById('big-counter');
+const bigObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(bigCounter, 200, 2000);
+      // animate progress bar
+      setTimeout(() => {
+        document.getElementById('counter-bar').style.width = '67%';
+      }, 200);
+      bigObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+bigObs.observe(bigCounter);
+
+// ---- LEAF ANIMATION ----
+const leavesContainer = document.getElementById('leaves-bg');
+const leafEmojis = ['🍃', '🌿', '🍀', '🌱', '☘️'];
+for (let i = 0; i < 18; i++) {
+  const leaf = document.createElement('div');
+  leaf.className = 'leaf';
+  leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+  leaf.style.cssText = [
+    'left:' + (Math.random() * 100) + '%',
+    'bottom:-40px',
+    'font-size:' + (14 + Math.random() * 16) + 'px',
+    'animation-duration:' + (8 + Math.random() * 14) + 's',
+    'animation-delay:' + (Math.random() * 10) + 's',
+    'animation-name:leafFloat',
+    'opacity:0'
+  ].join(';');
+  leavesContainer.appendChild(leaf);
+}
+
+// ---- TICKER ----
+const tickerItems = [
+  '🧹 847 kg of waste removed from campus',
+  '🌿 200+ volunteers mobilised',
+  '♻️ 73% waste diverted from landfill',
+  '🎤 12 expert speakers',
+  '🌱 8 campus zones cleaned',
+  '🏆 University Sustainability Award 2024',
+  '📚 Seminar attended by all 8 departments',
+  '💚 Join GreenCampus today — scroll down!',
+];
+const track = document.getElementById('ticker-track');
+const doubled = [...tickerItems, ...tickerItems];
+doubled.forEach(item => {
+  const div = document.createElement('div');
+  div.className = 'ticker-item';
+  div.innerHTML = '<div class="ticker-dot" aria-hidden="true"></div><span>' + item + '</span>';
+  track.appendChild(div);
+});
+
+// ---- FAQ ACCORDION ----
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// ---- GALLERY LIGHTBOX ----
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+document.querySelectorAll('.gallery-item').forEach(item => {
+  function openLightbox() {
+    const img = item.querySelector('img');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  item.addEventListener('click', openLightbox);
+  item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); } });
+});
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ---- NEWSLETTER TOPIC TAGS ----
+document.querySelectorAll('.nl-tag').forEach(tag => {
+  tag.addEventListener('click', () => tag.classList.toggle('selected'));
+});
+
+// ---- FORM VALIDATION HELPER ----
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+function showErr(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = show ? 'block' : 'none';
+}
+function markField(el, error) {
+  el.classList.toggle('error', error);
+}
+
+// ---- JOIN FORM ----
+document.getElementById('join-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fname    = document.getElementById('jf-fname');
+  const lname    = document.getElementById('jf-lname');
+  const email    = document.getElementById('jf-email');
+  const dept     = document.getElementById('jf-dept');
+  const consent  = document.getElementById('jf-consent');
+  const msg      = document.getElementById('join-msg');
+  const btn      = document.getElementById('join-btn');
+  const btnText  = document.getElementById('join-btn-text');
+
+  let valid = true;
+  [['fname','err-fname',fname], ['lname','err-lname',lname], ['dept','err-dept',dept]].forEach(([,eid,el]) => {
+    const empty = !el.value.trim();
+    showErr(eid, empty); markField(el, empty);
+    if (empty) valid = false;
+  });
+  const badEmail = !validateEmail(email.value);
+  showErr('err-email', badEmail); markField(email, badEmail);
+  if (badEmail) valid = false;
+  const noConsent = !consent.checked;
+  showErr('err-consent', noConsent);
+  if (noConsent) valid = false;
+  if (!valid) return;
+
+  btn.disabled = true;
+  btnText.textContent = 'Joining...';
+  await new Promise(r => setTimeout(r, 1200));
+
+  msg.className = 'form-msg success';
+  msg.textContent = '🌿 Welcome to GreenCampus, ' + fname.value + '! Check your email for a welcome message.';
+  e.target.reset();
+  document.querySelectorAll('.form-err').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.fi').forEach(el => el.classList.remove('error'));
+  btn.disabled = false;
+  btnText.textContent = 'Join the Movement →';
+
+  // Update subscriber count
+  const countEl = document.getElementById('nl-count-num');
+  if (countEl) countEl.textContent = parseInt(countEl.textContent) + 1;
+});
+
+// ---- NEWSLETTER FORM ----
+document.getElementById('nl-btn').addEventListener('click', async () => {
+  const email   = document.getElementById('nl-email');
+  const btn     = document.getElementById('nl-btn');
+  const btnText = document.getElementById('nl-btn-text');
+  const msg     = document.getElementById('nl-msg');
+
+  if (!validateEmail(email.value)) {
+    msg.className = 'form-msg error';
+    msg.textContent = '⚠️ Please enter a valid email address.';
+    email.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btnText.textContent = 'Subscribing...';
+  await new Promise(r => setTimeout(r, 1000));
+
+  msg.className = 'form-msg success';
+  msg.textContent = '✅ You\'re subscribed! Welcome to the GreenCampus inner circle.';
+  email.value = '';
+  btn.disabled = false;
+  btnText.textContent = 'Subscribe — it\'s free';
+
+  const countEl = document.getElementById('nl-count-num');
+  if (countEl) countEl.textContent = parseInt(countEl.textContent) + 1;
+});
+
+// ---- SMOOTH SCROLL FOR NAV ----
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const offset = 80;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+  });
+});
+
+// ---- ACTIVE NAV LINK ----
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const activeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.nav-link[href="#' + e.target.id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => activeObs.observe(s));
+</script>
+</body>
+</html>
